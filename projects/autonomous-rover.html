@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous Navigating Robot — ProjectQadri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(13, 18, 32, 0.82);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #e6ebf5;
+      --muted: #8b95ad;
+      --blue: #4f8cff;
+      --green: #3ddc84;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(ellipse at 50% 0%, #0b132b 0%, #05070e 65%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 36px;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover { color: #ffffff; }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 42px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #c7d4f0;
+    }
+
+    .btn-repo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: rgba(79, 140, 255, 0.16);
+      border: 1px solid rgba(79, 140, 255, 0.45);
+      color: #ffffff;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-repo:hover { background: rgba(79, 140, 255, 0.28); }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(12px);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 span {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--blue);
+    }
+
+    p { color: #c2cbe0; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    figure {
+      background: rgba(5, 7, 14, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    figure img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    figcaption {
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .log-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .log-list li {
+      padding-left: 16px;
+      border-left: 2px solid var(--blue);
+      color: #c2cbe0;
+      font-size: 0.95rem;
+    }
+
+    .log-date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a href="../index.html#lab" class="back-link">← Back to Lab</a>
+
+    <div class="kicker">// PROJECT 01 • AUTONOMOUS NAVIGATION</div>
+    <h1>Autonomous Navigating Robot</h1>
+    <p class="subtitle">
+      End-to-end simulation and navigation stack for a differential-drive mobile robot built in ROS 2, covering URDF/Xacro modeling, Gazebo physics, SLAM occupancy grid mapping, and Nav2 path planning.
+    </p>
+
+    <div class="meta-row">
+      <span class="tag">ROS 2</span>
+      <span class="tag">Gazebo</span>
+      <span class="tag">RViz2</span>
+      <span class="tag">SLAM Toolbox</span>
+      <span class="tag">Nav2</span>
+      <a class="btn-repo" href="https://github.com/syednumaan/ros2_ws" target="_blank" rel="noopener noreferrer">
+        VIEW REPO ON GITHUB ↗
+      </a>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="doc-card">
+      <h2><span>01 //</span> Overview</h2>
+      <p>
+        This project documents the design and bringup of an autonomous mobile robot from simulation to navigation. The robot model is structured with modular URDF/Xacro files integrating a differential-drive controller, 2D LiDAR, and camera plugins bridged between Gazebo and ROS 2.
+      </p>
+    </section>
+
+    <!-- MAPPING GALLERY -->
+    <section class="doc-card">
+      <h2><span>02 //</span> Gazebo &amp; SLAM Mapping Snapshots</h2>
+      <p>
+        Initial environment mapping runs generated by teleoperating the robot through a simulated Gazebo world and building a 2D occupancy grid in real time.
+      </p>
+
+      <div class="gallery-grid">
+        <figure>
+          <img src="../images/rover/gazebo_world_map.png" alt="Gazebo simulation environment">
+          <figcaption>// 01 — Robot spawned in the Gazebo test environment with LiDAR rays active.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="../images/rover/slam-map.png" alt="RViz2 SLAM occupancy grid map">
+          <figcaption>// 02 — Live 2D SLAM occupancy grid generated in RViz2 during teleop mapping.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BUILD LOG -->
+    <section class="doc-card">
+      <h2><span>03 //</span> Progress Log</h2>
+      <ul class="log-list">
+        <li>
+          <span class="log-date">PHASE 01 — COMPLETE</span>
+          Built modular URDF/Xacro robot description and configured Gazebo differential-drive &amp; sensor bridges.
+        </li>
+        <li>
+          <span class="log-date">PHASE 02 — IN PROGRESS</span>
+          Running SLAM mapping in Gazebo environments and tuning occupancy grid resolution before full Nav2 autonomous waypoint testing.
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
